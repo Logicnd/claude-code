@@ -9,8 +9,8 @@
     "ghcr.io/devcontainers/features/git:1": {}
   },
 
-  "onCreateCommand": "curl -fsSL https://bun.sh/install | bash && echo 'export PATH=\"$HOME/.bun/bin:$PATH\"' >> ~/.bashrc",
-  "postCreateCommand": "export PATH=\"$HOME/.bun/bin:$PATH\" && sudo apt-get install -y ripgrep && bun install",
+  "onCreateCommand": "curl -fsSL https://bun.sh/install | bash -s 'bun-v1.1.0' && echo 'export PATH=\"/home/vscode/.bun/bin:$PATH\"' >> ~/.bashrc",
+  "postCreateCommand": "export PATH=\"/home/vscode/.bun/bin:$PATH\" && sudo apt-get install -y ripgrep && bun install",
 
   "customizations": {
     "vscode": {
@@ -37,7 +37,7 @@
   },
 
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/root/.bun/bin:/home/vscode/.bun/bin"
+    "PATH": "${containerEnv:PATH}:/home/vscode/.bun/bin"
   },
 
   "forwardPorts": [],
