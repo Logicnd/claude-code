@@ -1,0 +1,46 @@
+{
+  "name": "Claude Code",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "onCreateCommand": "curl -fsSL https://bun.sh/install | bash -s 'bun-v1.1.0' && echo 'export PATH=\"/home/vscode/.bun/bin:$PATH\"' >> ~/.bashrc",
+  "postCreateCommand": "export PATH=\"/home/vscode/.bun/bin:$PATH\" && sudo apt-get install -y ripgrep && bun install",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "biomejs.biome",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "oven.bun-vscode"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "biomejs.biome",
+        "[typescript]": {
+          "editor.defaultFormatter": "biomejs.biome"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "biomejs.biome"
+        },
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.bun/bin"
+  },
+
+  "forwardPorts": [],
+
+  "postStartCommand": "echo 'Dev environment ready. Run: bun scripts/dev.ts --help'"
+}
